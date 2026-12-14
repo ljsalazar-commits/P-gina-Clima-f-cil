@@ -1,0 +1,336 @@
+/* ClimaFácil - estilos responsivos */
+
+/* ============ VARIABLES DE COLOR ============ */
+:root {
+  --blue: #3489c9;
+  --deep-blue: #236da8;
+  --sky: #b9e7f7;
+  --ink: #243746;
+  --muted: #667987;
+}
+
+/* ============ CONFIGURACIÓN GENERAL ============ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f8fc;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ============ ENCABEZADO ============ */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e6edf2;
+}
+
+.navbar {
+  min-height: 62px;
+}
+
+.navbar-brand {
+  color: #263b4c;
+  font-size: 1.25rem;
+  letter-spacing: .1px;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: var(--deep-blue);
+}
+
+.brand-icon {
+  color: #e9a52c;
+  margin-right: .35rem;
+}
+
+/* ============ SECCIÓN DE BÚSQUEDA ============ */
+.search-hero {
+  padding: 48px 0 66px;
+  background: linear-gradient(
+    135deg,
+    #a9e1f4 0%,
+    #d4f0fa 55%,
+    #b7e3f3 100%
+  );
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 750;
+  margin-bottom: .55rem;
+}
+
+.hero-subtitle {
+  color: #3d6377;
+  margin-bottom: 1.5rem;
+}
+
+/* ============ FORMULARIO ============ */
+.search-form {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 5px 18px rgba(37, 88, 116, .14);
+  max-width: 590px;
+  margin: 0 auto;
+}
+
+.search-form .form-control {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 17px;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.search-form .form-control:focus {
+  box-shadow: 0 0 0 2px rgba(52, 137, 201, .2);
+}
+
+.search-form .btn {
+  border-radius: 999px;
+  padding: 10px 25px;
+  background: var(--blue);
+  border-color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s ease;
+}
+
+.search-form .btn:hover {
+  background: var(--deep-blue);
+  border-color: var(--deep-blue);
+}
+
+.search-form .btn:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+/* ============ MENSAJES DE ESTADO ============ */
+.status-message {
+  min-height: 1.25rem;
+  margin: 12px 0 0;
+  font-size: .88rem;
+  color: #315b70;
+}
+
+.status-message.error {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.status-message.success {
+  color: #176b3a;
+}
+
+.status-message.loading {
+  color: #315b70;
+}
+
+/* ============ SECCIÓN DEL CLIMA ============ */
+.weather-section {
+  padding-top: 0;
+  padding-bottom: 52px;
+  margin-top: -38px;
+}
+
+/* ============ TARJETA DEL CLIMA ACTUAL ============ */
+.current-card {
+  border: 0;
+  border-radius: 18px;
+  max-width: 490px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.current-card .card-body {
+  padding: 25px 22px 20px;
+}
+
+.location-label {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.current-weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.temperature {
+  font-size: clamp(3.1rem, 8vw, 4.3rem);
+  font-weight: 750;
+  line-height: 1.15;
+  color: #172c3c;
+}
+
+.weather-icon {
+  font-size: clamp(2.7rem, 7vw, 3.8rem);
+}
+
+.weather-description {
+  font-size: 1.02rem;
+  color: #455c6b;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: .91rem;
+  color: #536775;
+}
+
+.updated-note {
+  color: #91a0aa;
+  font-size: .75rem;
+  margin-top: 13px;
+}
+
+/* ============ PRONÓSTICO ============ */
+.forecast-heading {
+  margin: 37px 0 18px;
+}
+
+.forecast-heading h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.forecast-heading p {
+  color: var(--muted);
+  font-size: .93rem;
+  margin-bottom: 0;
+}
+
+/* ============ TARJETAS DEL PRONÓSTICO ============ */
+.forecast-card {
+  border: 1px solid #e6edf2;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(35, 69, 91, .05);
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(35, 69, 91, .1);
+}
+
+.forecast-card .card-body {
+  padding: 18px 10px 13px;
+}
+
+.forecast-day {
+  font-weight: 650;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.forecast-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.forecast-temp {
+  font-size: 1.35rem;
+  font-weight: 750;
+  margin-bottom: 2px;
+}
+
+.forecast-desc {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.forecast-placeholder {
+  color: var(--muted);
+  font-size: .9rem;
+  padding: 15px;
+}
+
+/* ============ FUENTE DE INFORMACIÓN ============ */
+.source-note {
+  color: #82919b;
+  font-size: .78rem;
+  margin: 22px 0 0;
+}
+
+/* ============ PIE DE PÁGINA ============ */
+.site-footer {
+  background: #fff;
+  color: #71818c;
+  padding: 18px 0;
+  border-top: 1px solid #e8eef2;
+}
+
+/* ============ DISEÑO RESPONSIVO ============ */
+@media (max-width: 575.98px) {
+
+  .search-hero {
+    padding: 35px 0 57px;
+  }
+
+  .hero-subtitle {
+    font-size: .93rem;
+    padding: 0 12px;
+  }
+
+  .search-form {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .search-form .form-control {
+    padding: 10px 12px;
+    font-size: .9rem;
+  }
+
+  .search-form .btn {
+    padding: 9px 17px;
+    font-size: .9rem;
+  }
+
+  .weather-section {
+    margin-top: -30px;
+    padding-bottom: 35px;
+  }
+
+  .current-card .card-body {
+    padding: 21px 14px 17px;
+  }
+
+  .weather-details {
+    gap: 7px 14px;
+    font-size: .82rem;
+  }
+
+  .forecast-heading {
+    margin-top: 30px;
+  }
+
+  .forecast-heading h2 {
+    font-size: 1.18rem;
+  }
+
+  .forecast-card .card-body {
+    padding: 14px 6px 12px;
+  }
+
+  .forecast-desc {
+    min-height: 2.2em;
+  }
+
+}
